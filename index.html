@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+        background-color: #fff; /* Fond blanc */
+        color: #b91c1c; /* Texte rouge foncé */
+    }
+    
+    .gradient-text {
+        background: linear-gradient(90deg, #dc2626, #f87171); /* Dégradé rouge clair */
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(185, 28, 28, 0.2), 0 10px 10px -5px rgba(185, 28, 28, 0.1);
+        /* Ombre rougeâtre */
+    }
+    
+    .skill-badge:hover {
+        transform: scale(1.05);
+        background-color: #f87171; /* Badge devient rouge clair au survol */
+        color: white;
+    }
+    
+    .timeline-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 24px;
+        top: 32px;
+        height: calc(100% - 32px);
+        width: 2px;
+        background: #fca5a5; /* Rouge clair pour timeline */
+    }
+    
+    .dark .timeline-item:not(:last-child)::after {
+        background: #7f1d1d; /* Rouge foncé en mode sombre */
+    }
+    
+    .dark-mode-toggle {
+        transition: all 0.3s ease;
+        color: #dc2626; /* Icône rouge */
+    }
+    
+    .dark-mode-toggle:hover {
+        transform: rotate(30deg);
+        color: #b91c1c; /* Devient plus foncé au survol */
+    }
+    
+    .typewriter {
+        border-right: 3px solid #dc2626; /* Curseur rouge */
+        white-space: nowrap;
+        overflow: hidden;
+        animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+    
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    
+    @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: #dc2626; }
+    }
+</style>
+
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold gradient-text">Porforio-Ousmane Diouf</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Accueil</a>
+                    <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">À propos</a>
+                    <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Compétences</a>
+                    <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Projets</a>
+                    <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Expérience</a>
+                    <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="dark-mode-toggle p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <button class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700" id="mobileMenuButton">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-800 shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Accueil</a>
+            <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">À propos</a>
+            <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Compétences</a>
+            <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Projets</a>
+            <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Expérience</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+        </div>
+</div>
+
+    </nav>
+
+    <!-- Section Hero -->
+<section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 min-h-screen flex items-center">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Bonjour, je suis <span>Ousmane Diouf</span></h1>
+                <div class="typewriter text-2xl md:text-3xl font-medium mb-6">
+                    Développeur Full Stack
+                </div>
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-lg">
+                    Je crée des expériences digitales exceptionnelles avec des technologies modernes. Passionné par le développement d'applications efficaces, évolutives et conviviales.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg shadow-md transition duration-300">
+                        Me contacter
+                    </a>
+                    <a href="#projects" class="px-6 py-3 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium rounded-lg shadow-sm transition duration-300">
+                        Mes projets
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-20 blur-xl"></div>
+                    <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-xl">
+                        <img src="./images/seydina_ousmane.jpg" 
+                             alt="Portrait du développeur" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Section À propos -->
+<section id="about" class="py-16 bg-gray-50 dark:bg-gray-800/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">À propos de <span class="gradient-text">Moi</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto"></div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-lg">
+                    <img src="./images/ouz.jpeg" 
+                         alt="À propos de moi" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="md:w-2/3 md:pl-12">
+                <h3 class="text-2xl font-semibold mb-4">Qui suis-je ?</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-6">
+                    Développeur Full Stack créatif et passionné, j’aide à donner vie à vos projets web et mobiles avec des technologies modernes, 
+                    notamment JavaScript. Mon objectif : créer des solutions rapides, efficaces et adaptées à vos besoins.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start">
+                        <div class="mr-4 mt-1">
+                            <i class="fas fa-code text-blue-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-1">Développement Full Stack</h4>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">
+                                Création d'applications web complètes, du frontend au backend.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-4 mt-1">
+                            <i class="fas fa-mobile-alt text-purple-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-1">Design Responsive</h4>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">
+                                Création d'applications qui fonctionnent magnifiquement sur n'importe quel appareil.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-4 mt-1">
+                            <i class="fas fa-server text-green-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-1">Développement d'API</h4>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">
+                                Conception d'API RESTful robustes et évolutives.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="mr-4 mt-1">
+                            <i class="fas fa-database text-yellow-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-1">Conception de bases de données</h4>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">
+                                Structuration de schémas de bases de données efficaces et de requêtes optimisées.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="./images/cv_ousmane_diouf.pdf" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-md transition duration-300 flex items-center">
+                            <i class="fas fa-download mr-2"></i> Télécharger mon CV
+                        </a>
+                        <a href="#contact" class="px-6 py-2 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium rounded-lg shadow-sm transition duration-300">
+                            Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Section Compétences -->
+<section id="skills" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">Mes <span class="gradient-text">Compétences</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto"></div>
+            <p class="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Voici les technologies et outils que j’utilise quotidiennement pour créer des applications incroyables.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+            <!-- Compétences Frontend -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-3">
+                        <i class="fab fa-react text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold">Frontend</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-sm transition duration-300">React</span>
+                    <span class="skill-badge px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-sm transition duration-300">Flutter</span>
+                    <span class="skill-badge px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-sm transition duration-300">JS</span>
+                    <span class="skill-badge px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-sm transition duration-300">Angular</span>
+                    <span class="skill-badge px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-sm transition duration-300">Tailwind</span>
+                    
+                </div>
+            </div>
+            
+            <!-- Compétences Backend -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center mr-3">
+                        <i class="fas fa-server text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold">Backend</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    
+                    <span class="skill-badge px-3 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 rounded-full text-sm transition duration-300">Python</span>
+                    <span class="skill-badge px-3 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 rounded-full text-sm transition duration-300">Django</span>
+                
+                </div>
+            </div>
+            
+            <!-- Compétences Bases de Données -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center mr-3">
+                        <i class="fas fa-database text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold">Base de Données</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+            
+                    <span class="skill-badge px-3 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 rounded-full text-sm transition duration-300">PostgreSQL</span>
+                    <span class="skill-badge px-3 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 rounded-full text-sm transition duration-300">MySQL</span>
+                    <span class="skill-badge px-3 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 rounded-full text-sm transition duration-300">Sqllite3</span>
+                    
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+</section>
+
+<!-- Section Projets -->
+<section id="projects" class="py-16 bg-gray-50 dark:bg-gray-800/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">Mes <span class="gradient-text">Projets</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto"></div>
+            <p class="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Voici quelques-uns de mes projets récents. Chacun a été conçu pour résoudre des problèmes spécifiques et apporter de la valeur.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Projet 1 -->
+            <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 overflow-hidden">
+                    <img src="./images/app_gestion_inscription.PNG" 
+                         alt="Application de gestion de la scolarité" 
+                         class="w-full h-full object-cover transition duration-300 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-xl">Application de gestion de la scolarité</h3>
+                        <div class="flex space-x-2">
+                            <a href="https://github.com/ousmane831/gestion_inscription" class="text-blue-500 hover:text-blue-700">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://gestion-inscription-isep.onrender.com" class="text-blue-500 hover:text-blue-700">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Une application de gestion de la scolarité développée pour mon institut. 
+                        Elle permet aux surveillants de gérer efficacement les inscrits et non-inscrits de chaque filière.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-xs">Django</span>
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 rounded-full text-xs">Boostrap</span>
+                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 rounded-full text-xs">Sqllite3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 -->
+            <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 overflow-hidden">
+                    <img src="./images/shop.PNG" 
+                         alt="Site e-commerce shopping" 
+                         class="w-full h-full object-cover transition duration-300 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-xl">Site e-commerce shopping</h3>
+                        <div class="flex space-x-2">
+                            <a href="#" class="text-blue-500 hover:text-blue-700">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-blue-500 hover:text-blue-700">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Un site e-commerce complet pour le shopping en ligne, avec fonctionnalités de gestion des produits(CRUD) .
+                    </p>
+
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-xs">Angular</span>
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 rounded-full text-xs">Primeng NG</span>
+                        <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-800 dark:text-yellow-200 rounded-full text-xs">Boostrap</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 -->
+            
+            <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 overflow-hidden">
+                    <img src="./images/devbelvueauto.PNG" 
+                         alt="Tableau de bord financier" 
+                         class="w-full h-full object-cover transition duration-300 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-xl">Site e-commerce</h3>
+                        <div class="flex space-x-2">
+                            <a href="https://github.com/ousmane831/Dev-Bel-vue-Auto" class="text-blue-500 hover:text-blue-700">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-blue-500 hover:text-blue-700">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Un site e-commerce moderne pour la vente, la location et la réparation de véhicules, conçu pour simplifier et enrichir l'expérience des automobilistes.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-xs">Next.js</span>
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 rounded-full text-xs">NestJS</span>
+                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 rounded-full text-xs">MySQL</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Projet 4 -->
+            <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md transition duration-300">
+                <div class="h-48 overflow-hidden">
+                    <img src="./images/kali-linux.jpg" 
+                         alt="Pirate éthiques " 
+                         class="w-full h-full object-cover transition duration-300 hover:scale-105">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-xl">Pirate éthiques </h3>
+                        <div class="flex space-x-2">
+                            <a href="https://github.com/ousmane831/mon_app" class="text-blue-500 hover:text-blue-700">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-blue-500 hover:text-blue-700">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        Une page de connexion sécurisée développée dans le cadre de tests éthiques en cybersécurité.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 rounded-full text-xs">Flask</span>
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 rounded-full text-xs">HTML & CSS</span>
+                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 rounded-full text-xs">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 5 -->
+            
+
+        </div>
+    </div>
+</section>
+
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com/ousmane831" class="px-6 py-3 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium rounded-lg shadow-sm transition duration-300 inline-flex items-center">
+                    <i class="fab fa-github mr-2"></i> Voir tous les projets sur GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+   <!-- Section Expérience --> 
+<section id="experience" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4">Expérience <span class="gradient-text">Développeur Full Stack</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto"></div>
+            <p class="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Mon parcours en développement web full stack et les projets sur lesquels j'ai eu l'opportunité de travailler.
+            </p>
+        </div>
+
+        <div class="relative">
+            <!-- Timeline -->
+            <div class="space-y-8">
+
+                <!-- Expérience 1 -->
+                <!-- Expérience 4 -->
+<div class="timeline-item relative pl-16">
+    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white">
+        <i class="fas fa-lightbulb"></i>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+            <h3 class="text-xl font-bold">Participant aux Hackathons Tech</h3>
+            <span class="text-sm text-yellow-500 dark:text-yellow-400 font-medium bg-yellow-50 dark:bg-yellow-900/30 px-3 py-1 rounded-full">2023 - 2024</span>
+        </div>
+        <h4 class="text-lg font-medium text-gray-700 dark:text-gray-300 mb-3">Compétitions Locales et Nationales</h4>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">
+            Participation à des concours intensifs pour résoudre des problématiques digitales en équipe.
+        </p>
+        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+            <li>Développement de solutions web et mobiles en un temps limité (48h)</li>
+            <li>Collaboration avec des développeurs, designers et marketeurs</li>
+            
+        </ul>
+    </div>
+</div>
+
+
+                <!-- Expérience 2 -->
+                <div class="timeline-item relative pl-16">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                            <h3 class="text-xl font-bold">Projet Étudiant - Application Web</h3>
+                            <span class="text-sm text-purple-500 dark:text-purple-400 font-medium bg-purple-50 dark:bg-purple-900/30 px-3 py-1 rounded-full">2023</span>
+                        </div>
+                        <h4 class="text-lg font-medium text-gray-700 dark:text-gray-300 mb-3">Institut Supérieur de Diamniadio</h4>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Développement d’une application web de prédiction des défauts de fabrication.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li>Back-end en Django avec intégration de modèles Machine Learning</li>
+                            <li>Front-end responsive avec Bootstrap</li>
+                            <li>Déploiement sur serveur local et présentation devant un jury</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Expérience 3 -->
+                <div class="timeline-item relative pl-16">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                            <h3 class="text-xl font-bold">Freelance - Développeur Full Stack</h3>
+                            <span class="text-sm text-green-500 dark:text-green-400 font-medium bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-full">2022</span>
+                        </div>
+                        <h4 class="text-lg font-medium text-gray-700 dark:text-gray-300 mb-3">Clients Locaux</h4>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            Réalisation de sites web et d’applications pour des entreprises locales.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-1">
+                            <li>Création de 5 sites web responsives avec WordPress et développement de fonctionnalités sur mesure</li>
+                            <li>Intégration de modules e-commerce et systèmes de réservation</li>
+                            <li>Formation des clients pour la gestion de leurs plateformes</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+   <!-- Contact Section -->
+<section id="contact" class="py-16 bg-white dark:bg-gray-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-2 text-gray-800 dark:text-white">Nous Contacter</h2>
+            <div class="w-16 h-1 bg-gray-300 dark:bg-gray-600 mx-auto"></div>
+            <p class="mt-4 text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+                Un projet en tête ou une collaboration à discuter ? N'hésitez pas à nous écrire.
+            </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-12">
+            <!-- Form -->
+            <div class="md:w-1/2">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nom complet</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-white focus:ring focus:ring-gray-400" placeholder="Votre nom">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-white focus:ring focus:ring-gray-400" placeholder="Votre email">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Sujet</label>
+                        <input type="text" id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-white focus:ring focus:ring-gray-400" placeholder="Sujet">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Message</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-white focus:ring focus:ring-gray-400" placeholder="Votre message"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-lg transition duration-300">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Infos -->
+            <div class="md:w-1/2">
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl shadow-sm h-full">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Informations</h3>
+
+                    <div class="space-y-6 text-gray-600 dark:text-gray-400">
+                        <div>
+                            <h4 class="font-medium text-gray-700 dark:text-gray-300">Adresse</h4>
+                            <p>Parcelles Assainies, Dakar, Sénégal</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-700 dark:text-gray-300">Email</h4>
+                            <p>ouzintermedia@gmail.com</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-700 dark:text-gray-300">Téléphone</h4>
+                            <p>+221 78 332 69 70</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-700 dark:text-gray-300">Horaires</h4>
+                            <p>Lundi - Vendredi : 9h - 18h</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-4">Suivez-nous</h4>
+                        <div class="flex space-x-4">
+                            <a href="www.linkedin.com/in/ousmane-diouf-4157b9320" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/ousmane831" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition duration-300">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+<footer class="bg-gray-800 text-gray-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-bold gradient-text">Porforio-Ousmane Diouf</span>
+                <p class="mt-2 text-sm">Créer des expériences digitales qui comptent.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#home" class="hover:text-white transition duration-300">Accueil</a>
+                <a href="#about" class="hover:text-white transition duration-300">A propos</a>
+                <a href="#projects" class="hover:text-white transition duration-300">Projets</a>
+                <a href="#contact" class="hover:text-white transition duration-300">Contact</a>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-sm mb-4 md:mb-0">© 2025 Ouzintermedia. Tous les droits réservés.</p>
+            <div class="flex space-x-4">
+                <a href="#" class="text-sm hover:text-white transition duration-300">Politique de confidentialité</a>
+                <a href="#" class="text-sm hover:text-white transition duration-300">Conditions d'utilisation</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved user preference or system preference
+        if (localStorage.getItem('darkMode') === 'true' || 
+            (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('darkMode', html.classList.contains('dark'));
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Add shadow to navbar on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
